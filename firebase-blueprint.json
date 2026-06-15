@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "Dish": {
+      "title": "Dish",
+      "description": "Menu items for the restaurant",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "price", "category", "imageUrl"]
+    },
+    "CategoryData": {
+      "title": "Category Data",
+      "description": "Featured dish for a specific category theme",
+      "type": "object",
+      "properties": {
+        "dishName": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["dishName", "price", "imageUrl"]
+    },
+    "FeaturedItem": {
+      "title": "Featured Item",
+      "description": "Items in the featured sections",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer orders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "items": { "type": "array" },
+        "totalPrice": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Online"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Cancelled"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["customerName", "phone", "address", "items", "totalPrice", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User reviews for dishes or the restaurant",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "userName", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "/dishes/{dishId}": {
+      "schema": "Dish",
+      "description": "Global dish library"
+    },
+    "/categories/{categoryId}/dishes/{dishId}": {
+      "schema": "Dish",
+      "description": "Category-specific dishes library"
+    },
+    "/categories/{categoryId}": {
+      "schema": "CategoryData",
+      "description": "Kitchen category settings"
+    },
+    "/featured_content/primary": {
+      "schema": "FeaturedItem",
+      "description": "Hero section"
+    },
+    "/featured_content/vegetarians/items/{itemId}": {
+      "schema": "FeaturedItem",
+      "description": "Vegetarian list items"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Real-time orders"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Customer reviews"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to check if user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Dishes (Global and Category-specific)
+    match /dishes/{dishId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /{path=**}/dishes/{dishId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Customer Reviews
+    match /reviews/{reviewId} {
+      allow read, write: if true;
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+
+      match /dishes/{dishId} {
+        allow read: if true;
+        allow write: if isSignedIn();
+      }
+    }
+
+    // Featured Content (Supports both single docs and subcollections for multiple items)
+    match /featured_content/{path=**} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    
+    // Offers
+    match /offers/{path=**} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Only Admin Can Access This",
+  "description": "Powerful control center for Manchai: manage dishes, track real-time orders, and analyze business revenue performance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
